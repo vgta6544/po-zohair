@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zohair AI Portfolio & Assistant Chatbot</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #09090e;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+    }
+    .glass-card {
+      background: rgba(18, 18, 28, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .typing-dot {
+      animation: typing 1.4s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(1) { animation-delay: 0s; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing {
+      0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1.1); }
+    }
+  </style>
+</head>
+<body class="bg-[#09090e] text-slate-100 flex flex-col min-h-screen antialiased">
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-40 w-full glass-card border-b border-white/10 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="relative flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white font-black text-lg shadow-[0_0_15px_rgba(255,107,0,0.4)]">
+        Z
+        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#09090e]"></span>
+      </div>
+      <div>
+        <h1 class="text-base font-extrabold text-white flex items-center gap-2">
+          Zohair's AI Assistant
+          <span class="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Online</span>
+        </h1>
+        <p class="text-xs text-slate-400">3D Graphic Designer & Visual Specialist Portfolio</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a href="/" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-300 transition-colors">
+        <i data-lucide="globe" class="w-3.5 h-3.5 text-cyan-400"></i>
+        <span>Back to Main Portfolio</span>
+      </a>
+      <button onclick="clearChat()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-rose-400 transition-colors" title="Clear Chat History">
+        <i data-lucide="trash-2" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 flex flex-col gap-4 h-[calc(100vh-80px)]">
+    
+    <!-- Chat Window Card -->
+    <div class="flex-1 glass-card rounded-3xl flex flex-col overflow-hidden shadow-2xl border border-white/10">
+      
+      <!-- Messages Feed -->
+      <div id="chatMessages" class="flex-1 p-4 sm:p-6 overflow-y-auto custom-scrollbar space-y-4">
+        
+        <!-- Welcome Message from AI -->
+        <div class="flex items-start gap-3 max-w-2xl animate-fade-in">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-md">
+            AI
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-200">Zohair's AI Assistant</span>
+              <span class="text-[10px] text-slate-500">Just now</span>
+            </div>
+            <div class="p-4 rounded-2xl rounded-tl-sm bg-slate-800/80 border border-white/10 text-sm leading-relaxed text-slate-200 shadow-lg">
+              Hello! 👋 Welcome to <strong>Zohair's Official Portfolio</strong>.
+              <br><br>
+              I am Zohair's AI Assistant. You can ask me about:
+              <ul class="list-disc list-inside mt-2 space-y-1 text-slate-300 text-xs">
+                <li>3D Graphic Design & Branding services</li>
+                <li>Project timelines & pricing estimates</li>
+                <li>Viewing specific portfolio works & case studies</li>
+                <li>Submitting a direct project inquiry to Zohair</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Action Pills -->
+      <div class="px-4 sm:px-6 py-2.5 bg-black/30 border-t border-white/5 flex items-center gap-2 overflow-x-auto custom-scrollbar text-xs">
+        <span class="text-[11px] font-semibold text-slate-400 shrink-0 flex items-center gap-1">
+          <i data-lucide="sparkles" class="w-3 h-3 text-amber-400"></i> Suggested:
+        </span>
+        <button onclick="sendQuickPrompt('Tell me about Zohair\'s services and skills')" class="shrink-0 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition-colors text-xs hover:border-cyan-400">
+          💼 Services & Skills
+        </button>
+        <button onclick="sendQuickPrompt('What projects has Zohair completed?')" class="shrink-0 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition-colors text-xs hover:border-cyan-400">
+          🎨 Portfolio Projects
+        </button>
+        <button onclick="sendQuickPrompt('How much does a 3D design or branding project cost?')" class="shrink-0 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition-colors text-xs hover:border-cyan-400">
+          💰 Pricing & Estimates
+        </button>
+        <button onclick="sendQuickPrompt('I want to start a project with Zohair')" class="shrink-0 px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition-colors text-xs hover:border-cyan-400">
+          📩 Submit Inquiry
+        </button>
+      </div>
+
+      <!-- Typing Input Box -->
+      <div class="p-3 sm:p-4 bg-slate-900/90 border-t border-white/10">
+        <form id="chatForm" onsubmit="handleMessageSubmit(event)" class="flex items-center gap-2">
+          <input 
+            type="text" 
+            id="userInput" 
+            placeholder="Type your message or question here..." 
+            autocomplete="off" 
+            class="flex-1 bg-black/40 border border-white/15 focus:border-cyan-400 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none transition-all shadow-inner"
+          />
+          <button 
+            type="submit" 
+            id="sendBtn" 
+            class="px-5 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-sm flex items-center gap-2 transition-all shadow-lg active:scale-95 cursor-pointer shrink-0"
+          >
+            <span>Send</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    const chatMessages = document.getElementById('chatMessages');
+    const userInput = document.getElementById('userInput');
+
+    // Portfolio Knowledge Base
+    const portfolioKnowledge = {
+      services: `Zohair specializes in top-tier visual solutions:
+1. 🎨 **3D Graphic & Product Design**: High-end 3D product renders, surreal visual concepts, and CGI motion artwork.
+2. 🔤 **Brand Identity & Typography**: Custom logotypes, brand style guides, 3D typography, and editorial design.
+3. 🌐 **UI/UX & Web Aesthetics**: Modern dark/light interactive web layouts, landing pages, and component design.
+4. 🎬 **Motion Graphics & Animation**: Abstract 3D loops, video openers, and promo graphics.`,
+      
+      projects: `Here are some of Zohair's featured projects:
+- ⚡ **Cybernetic Sphere 3D**: Futuristic metallic abstract renders with chromatic reflection shaders.
+- 💎 **Lumina Brand Identity**: Premium packaging & 3D visualization for luxury fragrance & skincare.
+- 🚀 **Apex SaaS Landing Page**: Modern sleek dark-mode Web UI with 3D floating interface elements.
+- 🌀 **Neomorphic Sound Wave**: Audio visualizer artwork for electronic music releases.`,
+
+      pricing: `Project estimates depend on complexity:
+- 🎯 **3D Asset / Single Artwork**: $300 - $800
+- 📦 **Brand Identity & Logotype**: $800 - $2,000
+- 🌐 **Full Web UI & 3D Experience**: $1,500 - $4,500
+Feel free to send your project scope for an exact quote!`,
+
+      inquiry: `Awesome! You can directly submit an inquiry or email Zohair at **zohair.design@example.com**. Please provide your name, project description, and target deadline.`
+    };
+
+    function appendUserMessage(text) {
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const msgHTML = `
+        <div class="flex items-start justify-end gap-3 max-w-2xl ml-auto">
+          <div class="space-y-1.5 text-right">
+            <div class="flex items-center justify-end gap-2">
+              <span class="text-[10px] text-slate-500">${time}</span>
+              <span class="text-xs font-bold text-slate-200">You</span>
+            </div>
+            <div class="p-4 rounded-2xl rounded-tr-sm bg-gradient-to-r from-cyan-600 to-blue-600 text-white text-sm leading-relaxed shadow-lg">
+              ${escapeHTML(text)}
+            </div>
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-cyan-500 text-black flex items-center justify-center font-bold text-xs shrink-0 shadow-md">
+            YOU
+          </div>
+        </div>
+      `;
+      chatMessages.insertAdjacentHTML('beforeend', msgHTML);
+      scrollToBottom();
+    }
+
+    function showTypingIndicator() {
+      const indicatorHTML = `
+        <div id="typingIndicator" class="flex items-start gap-3 max-w-md">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-md">
+            AI
+          </div>
+          <div class="p-4 rounded-2xl rounded-tl-sm bg-slate-800/80 border border-white/10 text-sm text-slate-300 flex items-center gap-1.5 shadow-lg">
+            <span class="typing-dot w-2 h-2 rounded-full bg-orange-400"></span>
+            <span class="typing-dot w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="typing-dot w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span class="text-xs text-slate-400 ml-2">Zohair's AI is typing...</span>
+          </div>
+        </div>
+      `;
+      chatMessages.insertAdjacentHTML('beforeend', indicatorHTML);
+      scrollToBottom();
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('typingIndicator');
+      if (el) el.remove();
+    }
+
+    function appendAIMessage(text) {
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const formattedText = text
+        .replace(/\n/g, '<br>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+      const msgHTML = `
+        <div class="flex items-start gap-3 max-w-2xl">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-md">
+            AI
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-200">Zohair's AI Assistant</span>
+              <span class="text-[10px] text-slate-500">${time}</span>
+            </div>
+            <div class="p-4 rounded-2xl rounded-tl-sm bg-slate-800/80 border border-white/10 text-sm leading-relaxed text-slate-200 shadow-lg">
+              ${formattedText}
+            </div>
+          </div>
+        </div>
+      `;
+      chatMessages.insertAdjacentHTML('beforeend', msgHTML);
+      scrollToBottom();
+    }
+
+    function generateAIResponse(input) {
+      const query = input.toLowerCase();
+      
+      if (query.includes('service') || query.includes('skill') || query.includes('what can zohair do')) {
+        return portfolioKnowledge.services;
+      }
+      if (query.includes('project') || query.includes('portfolio') || query.includes('work') || query.includes('sample')) {
+        return portfolioKnowledge.projects;
+      }
+      if (query.includes('price') || query.includes('cost') || query.includes('budget') || query.includes('rate')) {
+        return portfolioKnowledge.pricing;
+      }
+      if (query.includes('inquiry') || query.includes('hire') || query.includes('contact') || query.includes('start') || query.includes('email')) {
+        return portfolioKnowledge.inquiry;
+      }
+      if (query.includes('hello') || query.includes('hi') || query.includes('hey')) {
+        return `Hello there! 😊 Great to connect with you. How can I help you explore Zohair's design portfolio today?`;
+      }
+      
+      return `Thank you for reaching out! Zohair is a professional 3D Graphic Designer and Visual Artist. 
+<br><br>
+Whether you need **3D rendering**, **branding identity**, **custom typography**, or **web visual direction**, Zohair is ready to collaborate.
+<br><br>
+Would you like to review project samples or request a custom quote?`;
+    }
+
+    function handleMessageSubmit(e) {
+      if (e) e.preventDefault();
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      userInput.value = '';
+      appendUserMessage(text);
+      showTypingIndicator();
+
+      setTimeout(() => {
+        removeTypingIndicator();
+        const response = generateAIResponse(text);
+        appendAIMessage(response);
+      }, 700);
+    }
+
+    function sendQuickPrompt(promptText) {
+      userInput.value = promptText;
+      handleMessageSubmit();
+    }
+
+    function clearChat() {
+      chatMessages.innerHTML = `
+        <div class="flex items-start gap-3 max-w-2xl">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-md">
+            AI
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-200">Zohair's AI Assistant</span>
+              <span class="text-[10px] text-slate-500">Just now</span>
+            </div>
+            <div class="p-4 rounded-2xl rounded-tl-sm bg-slate-800/80 border border-white/10 text-sm leading-relaxed text-slate-200 shadow-lg">
+              Chat history cleared. How can I assist you with Zohair's 3D design portfolio?
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function scrollToBottom() {
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+      );
+    }
+  </script>
+</body>
+</html>
